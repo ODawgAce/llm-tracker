@@ -5,7 +5,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { GoogleGenAI } from '@google/genai';
 import OpenAI from 'openai';
-import { LLMTracker } from '@odawgace/llm-tracker';
+import { LLMTracker } from '@wsobanska/llm-tracker';
 
 const tracker = new LLMTracker({ logFile: 'llm-usage.jsonl', log: true });
 const prompt = 'Napisz jedno zdanie o tym, czym jest token w modelu językowym.';

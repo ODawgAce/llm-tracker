@@ -54,7 +54,7 @@ Priorytety: **M** (must), **S** (should), **C** (could). Status: ✅ zrobione, �
 | # | Zadanie | Priorytet | Status |
 | --- | --- | --- | --- |
 | 20 | Wersjonowanie SemVer, CHANGELOG, dokumentacja w README | M | ✅ |
-| 21 | Publikacja `@odawgace/llm-tracker` w npm | M | ⏳ (`npm login`, `npm publish`, zob. [PUBLIKACJA.md](PUBLIKACJA.md)) |
+| 21 | Publikacja `@wsobanska/llm-tracker` w npm | M | ⏳ (`npm login`, `npm publish`, zob. [PUBLIKACJA.md](PUBLIKACJA.md)) |
 
 ## Sprint 7 · Refaktoryzacja z AI, sprawozdanie
 

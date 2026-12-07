@@ -3,7 +3,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { LLMTracker, calculateCost } from '@odawgace/llm-tracker';
+import { LLMTracker, calculateCost } from '@wsobanska/llm-tracker';
 
 const MODELE = [
   'gpt-5.4-mini-2026-03-17',

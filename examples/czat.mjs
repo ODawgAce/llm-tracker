@@ -6,7 +6,7 @@
 //   npm run czat -- --dostawca anthropic --model claude-opus-5-5
 import { createInterface } from 'node:readline';
 import { styleText } from 'node:util';
-import { EXCEL_CSV, LLMTracker, calculateCost, effectivePrices, formatUSD } from '@odawgace/llm-tracker';
+import { EXCEL_CSV, LLMTracker, calculateCost, effectivePrices, formatUSD } from '@wsobanska/llm-tracker';
 import { DOSTAWCY, utworzSymulator, zapytania } from './symulator.mjs';
 
 const SYSTEM = 'Jesteś pomocnym asystentem. Odpowiadaj krótko i po polsku.';

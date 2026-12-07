@@ -4,7 +4,7 @@
 //   npm run build && node examples/demo.mjs
 import Anthropic from '@anthropic-ai/sdk';
 import OpenAI from 'openai';
-import { LLMTracker } from '@odawgace/llm-tracker';
+import { LLMTracker } from '@wsobanska/llm-tracker';
 
 const reply = (data) => new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json' } });
 

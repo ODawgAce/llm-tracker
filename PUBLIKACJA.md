@@ -1,11 +1,11 @@
 # Publikacja w npm (spotkanie 6)
 
-Pakiet: `@odawgace/llm-tracker` (zakres `@odawgace` = konto npm `odawgace`).
+Pakiet: `@wsobanska/llm-tracker` (zakres `@wsobanska` = konto npm `wsobanska`).
 Nazwa `llm-tracker` bez zakresu jest już zajęta w npm.
 
 ## Ręcznie (pierwsza publikacja)
 
-1. Załóż konto na [npmjs.com](https://www.npmjs.com/signup) z nazwą użytkownika `odawgace`
+1. Załóż konto na [npmjs.com](https://www.npmjs.com/signup) z nazwą użytkownika `wsobanska`
    (inna nazwa = zmień `name` w `package.json` na `@twoja-nazwa/llm-tracker`).
 2. Zaloguj się w terminalu:
 
@@ -25,8 +25,8 @@ Nazwa `llm-tracker` bez zakresu jest już zajęta w npm.
    npm publish
    ```
 
-5. Sprawdź: https://www.npmjs.com/package/@odawgace/llm-tracker i w innym folderze
-   `npm install @odawgace/llm-tracker`.
+5. Sprawdź: https://www.npmjs.com/package/@wsobanska/llm-tracker i w innym folderze
+   `npm install @wsobanska/llm-tracker`.
 
 ## Kolejne wersje
 
