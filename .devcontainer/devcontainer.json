@@ -6,6 +6,12 @@
     "dockerfile": "Dockerfile",
     "context": ".."
   },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/llm-tracker,type=bind",
+  "workspaceFolder": "/workspaces/llm-tracker",
+  // node_modules w osobnym wolumenie: linuksowe pakiety z kontenera nie nadpisują tych z Windowsa/macOS.
+  "mounts": [
+    "source=llm-tracker-node_modules,target=/workspaces/llm-tracker/node_modules,type=volume"
+  ],
   "remoteUser": "node",
   "postCreateCommand": "npm ci",
   "postStartCommand": "node -v && npm -v",

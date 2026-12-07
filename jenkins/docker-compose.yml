@@ -1,6 +1,8 @@
 # Lokalny Jenkins do pokazu CI/CD: http://localhost:8080 (użytkownik admin).
 #   docker compose -f jenkins/docker-compose.yml up --build
 # Hasło i token npm można ustawić w pliku jenkins/.env (zob. jenkins/.env.example).
+name: llm-tracker-jenkins
+
 services:
   jenkins:
     build: .

@@ -177,5 +177,5 @@ console.log(`
 ${pogrubiony('Podsumowanie')}: ${zapytania(tracker.getRecords().length)}, łączny koszt ${pogrubiony(formatUSD(tracker.totalCost))}.
 
 Spróbuj sam: ${pogrubiony('npm run czat')} ${szary('(piszesz pytania, zmieniasz dostawcę i model, koszt liczy się na bieżąco)')}
-Dalej (Etap 3): limity budżetowe, publikacja w npm, Remote Development.
+Dalej: limity budżetowe i automatyczna aktualizacja cennika.
 `);

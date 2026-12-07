@@ -283,7 +283,8 @@ npm run czat           # czat z wyborem dostawcy i modelu (symulowane API)
 
 Repozytorium ma konfigurację `.devcontainer/` (Node.js 24, rozszerzenia Vitest, Docker, Live Share,
 GitHub Copilot). W VS Code z rozszerzeniem *Dev Containers*: **Dev Containers: Reopen in Container**.
-Zależności instalują się same (`npm ci`), a cały zespół pracuje w identycznym środowisku.
+Zależności instalują się same (`npm ci`) do osobnego wolumenu Dockera, więc nie mieszają się
+z `node_modules` na komputerze. Cały zespół pracuje w identycznym środowisku.
 
 ### Docker
 
