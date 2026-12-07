@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { toCSV, toJSON, writeTextFile } from './export.js';
+import { type CsvOptions, toCSV, toJSON, writeTextFile } from './export.js';
 import { Pricing, costFromPrice } from './pricing.js';
 import { instrumentAnthropic, uninstrumentAnthropic } from './providers/anthropic.js';
 import { instrumentGemini, uninstrumentGemini } from './providers/google.js';
@@ -160,10 +160,13 @@ export class LLMTracker extends EventEmitter<TrackerEvents> {
     return json;
   }
 
-  /** Stored records as CSV; also written to `options.path` when given. */
-  exportCSV(options: ExportOptions = {}): string {
-    const { path, ...filter } = options;
-    const csv = toCSV(this.getRecords(filter));
+  /**
+   * Stored records as CSV; also written to `options.path` when given.
+   * `delimiter`, `decimalSeparator` and `bom` set the format (spread `EXCEL_CSV` for Polish Excel).
+   */
+  exportCSV(options: ExportOptions & CsvOptions = {}): string {
+    const { path, delimiter, decimalSeparator, bom, ...filter } = options;
+    const csv = toCSV(this.getRecords(filter), { delimiter, decimalSeparator, bom });
     if (path) writeTextFile(path, csv);
     return csv;
   }

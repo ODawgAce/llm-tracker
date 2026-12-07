@@ -22,4 +22,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run demo:only
+      - name: Pokaz (bez pauz)
+        run: node examples/pokaz.mjs --bez-pauz --szybko
+      - name: Czat (wejście z potoku)
+        run: printf 'Czym jest token?\n/dostawca 2\nCo daje cache?\n/dostawca 3\n/model 1\nIle to kosztuje?\n/porownaj\n/eksport\n/koniec\n' | node examples/czat.mjs --szybko
       - run: npm pack --dry-run

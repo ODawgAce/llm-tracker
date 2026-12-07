@@ -3,3 +3,4 @@ dist/
 coverage/
 *.tgz
 llm-usage.jsonl
+pokaz-wyniki/

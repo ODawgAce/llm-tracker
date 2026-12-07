@@ -26,6 +26,22 @@ await openai.chat.completions.create({ model: 'gpt-5.4-mini', messages: [{ role:
 console.log(tracker.report({ groupBy: 'model' }));
 ```
 
+## Pokaz bez kluczy API
+
+Oba skrypty działają na symulowanym API: zapytania przechodzą przez prawdziwe biblioteki OpenAI,
+Anthropic i Google, ale odpowiedzi są przygotowane wcześniej, więc nikt nie płaci za tokeny.
+
+```bash
+npm install
+npm run pokaz   # pokaz krok po kroku (Enter = następny krok)
+npm run czat    # czat: piszesz pytania, zmieniasz dostawcę i model, koszt liczy się na bieżąco
+```
+
+W czacie: `/dostawca` (OpenAI, Anthropic, Google), `/model`, `/porownaj` (ile ostatnie zapytanie
+kosztowałoby w każdym modelu), `/raport`, `/eksport`, `/nowy`, `/koniec`. Dostawcę i model można też
+wybrać od razu: `npm run czat -- --dostawca anthropic --model claude-opus-5-5`.
+Pliki z eksportu trafiają do folderu `pokaz-wyniki/`.
+
 ## Instalacja
 
 ```bash
@@ -130,6 +146,16 @@ const json = tracker.exportJSON({ provider: 'anthropic' }); // zwraca tekst; `pa
 
 CSV ma nagłówek i jeden wiersz na zapytanie: tokeny, koszt całkowity i jego składowe, czas trwania, tagi (jako JSON).
 
+Excel z polskimi ustawieniami oczekuje średnika i przecinka dziesiętnego. Plik, który otworzy się w nim od razu:
+
+```ts
+import { EXCEL_CSV } from '@odawgace/llm-tracker';
+
+tracker.exportCSV({ path: 'koszty.csv', ...EXCEL_CSV }); // średniki, przecinek dziesiętny, BOM UTF-8
+```
+
+Własny format: opcje `delimiter`, `decimalSeparator` i `bom`.
+
 ### Historia w pliku
 
 ```ts
@@ -205,6 +231,7 @@ w strumieniach OpenAI i Anthropic omijają licznik.
 npx llm-tracker report llm-usage.jsonl --group-by model
 npx llm-tracker report llm-usage.jsonl --group-by day --since 2026-12-01 --tag feature=czat
 npx llm-tracker export llm-usage.jsonl --format csv --out raport.csv
+npx llm-tracker export llm-usage.jsonl --excel --out raport.csv     # dla polskiego Excela
 npx llm-tracker cost claude-opus-5-5 --input 10000 --cached 8000 --output 1000
 npx llm-tracker models --provider google
 ```
@@ -224,7 +251,7 @@ Każda komenda ma opcję `--json`; `npx llm-tracker --help` pokazuje wszystkie o
 | `tracker.withTags(tags, fn)` | tagi dla zapytań rozpoczętych w `fn` |
 | `tracker.getRecords(filter?)` | rekordy (filtr: `since`, `until`, `provider`, `model`, `tags`) |
 | `tracker.summary(options?)` / `tracker.report(options?)` | sumy i grupy / raport tekstowy |
-| `tracker.exportJSON(options?)` / `tracker.exportCSV(options?)` | eksport (opcjonalnie do pliku `path`) |
+| `tracker.exportJSON(options?)` / `tracker.exportCSV(options?)` | eksport (opcjonalnie do pliku `path`; CSV: `delimiter`, `decimalSeparator`, `bom` lub `...EXCEL_CSV`) |
 | `tracker.totalCost`, `tracker.clear()` | łączny koszt / usunięcie historii |
 | `calculateCost(model, usage, { pricing?, at? })` | koszt jednego zapytania |
 | `new Pricing(overrides?, { includeDefaults? })` | cennik: `find`, `get`, `set`, `delete`, `list`, `calculate` |
@@ -242,7 +269,9 @@ npm install
 npm test            # testy (Vitest), w tym integracyjne z prawdziwymi SDK i podstawionym fetch
 npm run typecheck
 npm run build       # dist/
-npm run demo        # demo bez kluczy API
+npm run demo        # krótkie demo bez kluczy API
+npm run pokaz       # pokaz krok po kroku (symulowane API)
+npm run czat        # czat z wyborem dostawcy i modelu (symulowane API)
 ```
 
 `examples/real-apis.mjs` wysyła prawdziwe (płatne) zapytania, jeśli ustawisz `OPENAI_API_KEY`,

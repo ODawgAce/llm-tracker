@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
+## [Unreleased]
+
+### Dodane
+- Pokaz na zajęcia bez kluczy API: `npm run pokaz` (krok po kroku) i `npm run czat`
+  (czat z wyborem dostawcy i modelu, koszt według cennika wybranego modelu, `/porownaj`, `/eksport`).
+  Symulowane API działa na prawdziwych bibliotekach OpenAI, Anthropic i Google (`examples/symulator.mjs`).
+- Opcje CSV: `delimiter`, `decimalSeparator`, `bom` oraz gotowe ustawienia `EXCEL_CSV` dla polskiego Excela.
+- CLI: `llm-tracker export --excel`.
+
+### Zmienione
+- CSV nie zapisuje już liczb w notacji wykładniczej (np. `0.0000001` zamiast `1e-7`).
+
 ## [0.1.0] - 2026-12-06
 
 ### Dodane

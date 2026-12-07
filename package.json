@@ -56,7 +56,9 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "demo": "npm run build && node examples/demo.mjs",
     "demo:only": "node examples/demo.mjs",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "pokaz": "npm run build && node examples/pokaz.mjs",
+    "czat": "npm run build && node examples/czat.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

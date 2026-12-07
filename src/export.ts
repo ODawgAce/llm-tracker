@@ -26,13 +26,37 @@ export const CSV_COLUMNS = [
   'tags',
 ] as const;
 
-function csvCell(value: unknown): string {
-  if (value === undefined || value === null) return '';
-  const text = typeof value === 'string' ? value : String(value);
-  return /[",\r\n]/.test(text) || /^\s|\s$/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+export interface CsvOptions {
+  /** Field separator. Default `,`. */
+  delimiter?: string;
+  /** Decimal separator of numbers. Default `.`. */
+  decimalSeparator?: '.' | ',';
+  /** Start the file with a UTF-8 byte order mark, so Excel reads non-ASCII text correctly. Default `false`. */
+  bom?: boolean;
 }
 
-function csvRow(r: UsageRecord): string {
+/**
+ * CSV settings for Excel with Polish (and most other European) regional settings:
+ * semicolon separated, decimal comma, UTF-8 BOM.
+ */
+export const EXCEL_CSV: Readonly<Required<CsvOptions>> = Object.freeze({ delimiter: ';', decimalSeparator: ',', bom: true });
+
+/** Plain decimal notation (no exponent), up to 10 decimal places. */
+function formatNumber(value: number, decimalSeparator: '.' | ','): string {
+  let text = String(value);
+  if (/e/i.test(text)) text = value.toFixed(10).replace(/\.?0+$/, '');
+  return decimalSeparator === ',' ? text.replace('.', ',') : text;
+}
+
+function csvCell(value: unknown, options: Required<CsvOptions>): string {
+  if (value === undefined || value === null) return '';
+  const text = typeof value === 'number' ? formatNumber(value, options.decimalSeparator) : String(value);
+  const needsQuotes =
+    text.includes('"') || text.includes(options.delimiter) || /[\r\n]/.test(text) || /^\s|\s$/.test(text);
+  return needsQuotes ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function csvRow(r: UsageRecord, options: Required<CsvOptions>): string {
   const values: Record<(typeof CSV_COLUMNS)[number], unknown> = {
     id: r.id,
     timestamp: r.timestamp,
@@ -55,12 +79,27 @@ function csvRow(r: UsageRecord): string {
     requestId: r.requestId,
     tags: r.tags && Object.keys(r.tags).length > 0 ? JSON.stringify(r.tags) : '',
   };
-  return CSV_COLUMNS.map((column) => csvCell(values[column])).join(',');
+  return CSV_COLUMNS.map((column) => csvCell(values[column], options)).join(options.delimiter);
 }
 
-/** Records as CSV (RFC 4180, comma separated, header row, CRLF line endings). */
-export function toCSV(records: readonly UsageRecord[]): string {
-  return [CSV_COLUMNS.join(','), ...records.map(csvRow)].join('\r\n') + '\r\n';
+/**
+ * Records as CSV (RFC 4180: header row, CRLF line endings; comma separated by default).
+ * Pass `EXCEL_CSV` for a file that opens directly in Excel with Polish regional settings.
+ */
+export function toCSV(records: readonly UsageRecord[], options: CsvOptions = {}): string {
+  const resolved: Required<CsvOptions> = {
+    delimiter: options.delimiter ?? ',',
+    decimalSeparator: options.decimalSeparator ?? '.',
+    bom: options.bom ?? false,
+  };
+  if (!resolved.delimiter || /["\r\n]/.test(resolved.delimiter)) {
+    throw new TypeError('llm-tracker: the CSV delimiter must be a non-empty string without quotes or line breaks.');
+  }
+  if (resolved.delimiter === resolved.decimalSeparator) {
+    throw new TypeError('llm-tracker: the CSV delimiter and the decimal separator must differ.');
+  }
+  const lines = [CSV_COLUMNS.join(resolved.delimiter), ...records.map((r) => csvRow(r, resolved))];
+  return (resolved.bom ? '﻿' : '') + lines.join('\r\n') + '\r\n';
 }
 
 /** Records as a pretty-printed JSON array. */

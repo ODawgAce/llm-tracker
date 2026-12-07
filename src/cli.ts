@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
-import { toCSV, toJSON, writeTextFile } from './export.js';
+import { EXCEL_CSV, toCSV, toJSON, writeTextFile } from './export.js';
 import { PRICING_LAST_UPDATED } from './pricing-data.js';
 import { Pricing, effectivePrices } from './pricing.js';
 import { filterRecords, formatReport, formatUSD, summarize } from './report.js';
@@ -16,7 +16,7 @@ const HELP = `llm-tracker – token and cost reports for LLM API requests
 
 Usage:
   llm-tracker report <log.jsonl> [filters] [--group-by <key>] [--json]
-  llm-tracker export <log.jsonl> [filters] [--format csv|json] [--out <file>]
+  llm-tracker export <log.jsonl> [filters] [--format csv|json] [--excel] [--out <file>]
   llm-tracker cost <model> --input <tokens> --output <tokens> [--cached <tokens>] [--cache-write <tokens>]
   llm-tracker models [--provider <name>] [--json]
 
@@ -28,6 +28,9 @@ Filters:
   --tag <key=value>    may be repeated; all must match
 
 Group by (report): model, provider, day, month, operation, tag:<key>
+
+Export:
+  --excel              CSV for Excel with Polish regional settings (";" separator, decimal comma, UTF-8 BOM)
 
 Options:
   -h, --help           show this help
@@ -90,6 +93,7 @@ export function runCli(argv: string[], io: CliIO = { out: (t) => process.stdout.
         tag: { type: 'string', multiple: true },
         'group-by': { type: 'string' },
         format: { type: 'string' },
+        excel: { type: 'boolean' },
         out: { type: 'string', short: 'o' },
         input: { type: 'string' },
         output: { type: 'string' },
@@ -133,7 +137,8 @@ export function runCli(argv: string[], io: CliIO = { out: (t) => process.stdout.
         const format = values.format ?? 'csv';
         if (format !== 'csv' && format !== 'json') throw new UsageError(`--format expects csv or json, got "${format}"`);
         const records = filterRecords(readJsonl(argument), filter);
-        const content = format === 'csv' ? toCSV(records) : toJSON(records);
+        if (values.excel && format !== 'csv') throw new UsageError('--excel works only with --format csv');
+        const content = format === 'csv' ? toCSV(records, values.excel ? EXCEL_CSV : {}) : toJSON(records);
         if (values.out) {
           writeTextFile(values.out, content);
           io.out(`Exported ${records.length} record(s) to ${values.out}\n`);
