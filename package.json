@@ -1,5 +1,5 @@
 {
-  "name": "@odawgace/llm-tracker",
+  "name": "@wsobanska/llm-tracker",
   "version": "1.0.0",
   "description": "Automatyczne zliczanie tokenów i kosztów zapytań do API modeli językowych (OpenAI, Anthropic, Google Gemini). Automatic token and cost tracking for LLM API requests.",
   "keywords": [

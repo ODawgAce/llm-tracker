@@ -5,7 +5,7 @@
 //   npm run pokaz -- --bez-pauz      (bez czekania na Enter)
 import { createInterface } from 'node:readline/promises';
 import { styleText } from 'node:util';
-import { EXCEL_CSV, LLMTracker, calculateCost, formatUSD } from '@odawgace/llm-tracker';
+import { EXCEL_CSV, LLMTracker, calculateCost, formatUSD } from '@wsobanska/llm-tracker';
 import { DOSTAWCY, utworzSymulator, zapytania } from './symulator.mjs';
 
 const KATALOG = 'pokaz-wyniki';

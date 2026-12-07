@@ -15,7 +15,7 @@ i tworzy raporty oraz eksport do JSON i CSV.
 
 ```ts
 import OpenAI from 'openai';
-import { LLMTracker } from '@odawgace/llm-tracker';
+import { LLMTracker } from '@wsobanska/llm-tracker';
 
 const tracker = new LLMTracker({ logFile: 'llm-usage.jsonl', log: true });
 const openai = tracker.wrapOpenAI(new OpenAI());
@@ -45,7 +45,7 @@ Pliki z eksportu trafiają do folderu `pokaz-wyniki/`.
 ## Instalacja
 
 ```bash
-npm install @odawgace/llm-tracker
+npm install @wsobanska/llm-tracker
 ```
 
 SDK dostawców instalujesz osobno (tylko te, których używasz): `openai`, `@anthropic-ai/sdk`, `@google/genai`.
@@ -149,7 +149,7 @@ CSV ma nagłówek i jeden wiersz na zapytanie: tokeny, koszt całkowity i jego s
 Excel z polskimi ustawieniami oczekuje średnika i przecinka dziesiętnego. Plik, który otworzy się w nim od razu:
 
 ```ts
-import { EXCEL_CSV } from '@odawgace/llm-tracker';
+import { EXCEL_CSV } from '@wsobanska/llm-tracker';
 
 tracker.exportCSV({ path: 'koszty.csv', ...EXCEL_CSV }); // średniki, przecinek dziesiętny, BOM UTF-8
 ```
@@ -199,7 +199,7 @@ tracker.pricing.set('my-model', { input: 1, output: 2 });
 Kalkulator bez trackera:
 
 ```ts
-import { calculateCost } from '@odawgace/llm-tracker';
+import { calculateCost } from '@wsobanska/llm-tracker';
 
 calculateCost('claude-opus-5-5', { inputTokens: 10_000, cachedInputTokens: 8_000, outputTokens: 1_000 });
 // { input: 0.008, cachedInput: 0.0016, cacheWrite: 0, output: 0.02, total: 0.0296, currency: 'USD' }
