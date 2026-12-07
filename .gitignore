@@ -4,3 +4,6 @@ coverage/
 *.tgz
 llm-usage.jsonl
 pokaz-wyniki/
+reports/
+jenkins/.env
+.npmrc

@@ -1,0 +1,30 @@
+// Środowisko VS Code Remote Development (Dev Containers).
+// VS Code: "Dev Containers: Reopen in Container". Cały zespół pracuje na tym samym Node.js i narzędziach.
+{
+  "name": "llm-tracker",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "node",
+  "postCreateCommand": "npm ci",
+  "postStartCommand": "node -v && npm -v",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vitest.explorer",
+        "ms-azuretools.vscode-docker",
+        "ms-vsliveshare.vsliveshare",
+        "github.copilot",
+        "github.copilot-chat",
+        "janjoergensen.jenkinsfile-support"
+      ],
+      "settings": {
+        "editor.formatOnSave": false,
+        "files.eol": "\n",
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

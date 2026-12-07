@@ -6,18 +6,22 @@ function toTime(value: Date | string): number {
 
 /** Records matching a filter. */
 export function filterRecords(records: readonly UsageRecord[], filter: RecordFilter = {}): UsageRecord[] {
+  // Everything that does not depend on the record is prepared once, not once per record.
   const since = filter.since !== undefined ? toTime(filter.since) : undefined;
   const until = filter.until !== undefined ? toTime(filter.until) : undefined;
+  const byTime = since !== undefined || until !== undefined;
+  const tags = filter.tags ? Object.entries(filter.tags) : [];
+  const { provider, model } = filter;
   return records.filter((r) => {
-    const time = Date.parse(r.timestamp);
-    if (since !== undefined && time < since) return false;
-    if (until !== undefined && time > until) return false;
-    if (filter.provider !== undefined && r.provider !== filter.provider) return false;
-    if (typeof filter.model === 'string' && r.model !== filter.model) return false;
-    if (typeof filter.model === 'function' && !filter.model(r.model)) return false;
-    if (filter.tags) {
-      for (const [key, value] of Object.entries(filter.tags)) if (r.tags?.[key] !== value) return false;
+    if (byTime) {
+      const time = Date.parse(r.timestamp);
+      if (since !== undefined && time < since) return false;
+      if (until !== undefined && time > until) return false;
     }
+    if (provider !== undefined && r.provider !== provider) return false;
+    if (typeof model === 'string' && r.model !== model) return false;
+    if (typeof model === 'function' && !model(r.model)) return false;
+    for (const [key, value] of tags) if (r.tags?.[key] !== value) return false;
     return true;
   });
 }
@@ -105,7 +109,7 @@ export function summarize(records: readonly UsageRecord[], options: SummaryOptio
 /** Formats a USD amount with enough decimals for tiny per-request costs. */
 export function formatUSD(value: number): string {
   const abs = Math.abs(value);
-  const decimals = abs === 0 ? 2 : abs >= 1 ? 2 : abs >= 0.01 ? 4 : 6;
+  const decimals = abs === 0 || abs >= 1 ? 2 : abs >= 0.01 ? 4 : 6;
   return `$${value.toFixed(decimals)}`;
 }
 

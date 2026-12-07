@@ -266,22 +266,59 @@ Ponowne owinięcie tym samym lub innym trackerem zastępuje poprzednie, więc za
 
 ```bash
 npm install
-npm test            # testy (Vitest), w tym integracyjne z prawdziwymi SDK i podstawionym fetch
+npm test               # testy (Vitest), w tym integracyjne z prawdziwymi SDK i podstawionym fetch
+npm run test:coverage  # testy z pokryciem kodu (raport HTML w coverage/index.html)
 npm run typecheck
-npm run build       # dist/
-npm run demo        # krótkie demo bez kluczy API
-npm run pokaz       # pokaz krok po kroku (symulowane API)
-npm run czat        # czat z wyborem dostawcy i modelu (symulowane API)
+npm run build          # dist/
+npm run bench          # pomiar wydajności (bench/benchmark.mjs)
+npm run demo           # krótkie demo bez kluczy API
+npm run pokaz          # pokaz krok po kroku (symulowane API)
+npm run czat           # czat z wyborem dostawcy i modelu (symulowane API)
 ```
 
 `examples/real-apis.mjs` wysyła prawdziwe (płatne) zapytania, jeśli ustawisz `OPENAI_API_KEY`,
 `ANTHROPIC_API_KEY` lub `GEMINI_API_KEY`.
 
+### Remote Development (VS Code Dev Containers)
+
+Repozytorium ma konfigurację `.devcontainer/` (Node.js 24, rozszerzenia Vitest, Docker, Live Share,
+GitHub Copilot). W VS Code z rozszerzeniem *Dev Containers*: **Dev Containers: Reopen in Container**.
+Zależności instalują się same (`npm ci`), a cały zespół pracuje w identycznym środowisku.
+
+### Docker
+
+Bez instalowania Node.js na komputerze:
+
+```bash
+docker compose run --rm test    # testy z pokryciem
+docker compose run --rm pokaz   # pokaz krok po kroku
+docker compose run --rm czat    # czat z wyborem dostawcy
+```
+
+### Testy i pokrycie
+
+74 testy (Vitest): jednostkowe, integracyjne z prawdziwymi SDK OpenAI, Anthropic i Google
+(z podstawionym `fetch`) oraz testy CLI. Pokrycie: 96% linii, 87% gałęzi. Progi w `vitest.config.ts`
+(90% linii, funkcji i instrukcji, 80% gałęzi) zatrzymują build, gdy pokrycie spadnie.
+
+### CI/CD
+
+- **Jenkins** (`Jenkinsfile`): instalacja, typecheck, testy z pokryciem (wyniki JUnit i raport pokrycia
+  w Jenkinsie), build, próbne uruchomienie przykładów, `npm pack`, a z parametrem `PUBLISH` publikacja w npm.
+  Lokalny Jenkins z gotowym zadaniem: `docker compose -f jenkins/docker-compose.yml up --build`,
+  potem http://localhost:8080 (użytkownik `admin`, hasło z `jenkins/.env`, domyślnie `admin`).
+- **GitHub Actions** (`.github/workflows/ci.yml`): te same kroki na Node.js 22 i 24 przy każdym pushu.
+
+Publikacja w npm: [PUBLIKACJA.md](PUBLIKACJA.md). Refaktoryzacja z AI: [REFAKTORYZACJA.md](REFAKTORYZACJA.md).
+
 ### Plan (Product Backlog)
+
+Pełny backlog ze sprintami: [BACKLOG.md](BACKLOG.md).
 
 - [x] Etap 1 – MVP: wrapper klienta OpenAI, cennik i kalkulator kosztów, logowanie zapytań
 - [x] Etap 2 – pełna wersja: Anthropic i Google Gemini, raporty i eksport danych
-- [ ] Etap 3 – rozszerzenia: limity budżetowe, publikacja w npm, Remote Development (devcontainer)
+- [x] Etap 3 – Remote Development i Docker, testy z pokryciem, CI/CD z Jenkinsem, przygotowanie publikacji, refaktoryzacja z AI
+- [ ] Dalej: limity budżetowe, automatyczna aktualizacja cennika
 
 ## Autorzy
 

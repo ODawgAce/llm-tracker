@@ -17,6 +17,7 @@ export function normalizeModelName(model: string): string {
 }
 
 const SEPARATORS = new Set(['-', '@', ':']);
+const MAX_CACHED_MATCHES = 1000;
 
 function round(value: number): number {
   return Math.round(value * 1e10) / 1e10;
@@ -43,6 +44,8 @@ export interface PricingOptions {
 export class Pricing {
   private readonly table = new Map<string, ModelPrice>();
   private keysByLength: string[] = [];
+  /** Results of `find()` by the model name as given; emptied whenever the list changes. */
+  private readonly matches = new Map<string, PriceMatch | null>();
 
   constructor(overrides: PricingTable = {}, options: PricingOptions = {}) {
     if (options.includeDefaults !== false) {
@@ -68,15 +71,14 @@ export class Pricing {
 
   /** Finds the price list entry used for a model, or `undefined` if the model is unknown. */
   find(model: string): PriceMatch | undefined {
-    const name = normalizeModelName(model);
-    const exact = this.table.get(name);
-    if (exact) return { key: name, price: exact };
-    for (const key of this.keysByLength) {
-      if (name.length > key.length && name.startsWith(key) && SEPARATORS.has(name[key.length]!)) {
-        return { key, price: this.table.get(key)! };
-      }
+    let match = this.matches.get(model);
+    if (match === undefined) {
+      match = this.match(normalizeModelName(model));
+      // An app sees a handful of model names; the limit only guards against unbounded growth.
+      if (this.matches.size >= MAX_CACHED_MATCHES) this.matches.clear();
+      this.matches.set(model, match);
     }
-    return undefined;
+    return match ?? undefined;
   }
 
   /** Price list entry of a model, or `undefined` if the model is unknown. */
@@ -108,8 +110,20 @@ export class Pricing {
     return Object.fromEntries(this.table);
   }
 
+  private match(name: string): PriceMatch | null {
+    const exact = this.table.get(name);
+    if (exact) return { key: name, price: exact };
+    for (const key of this.keysByLength) {
+      if (name.length > key.length && name.startsWith(key) && SEPARATORS.has(name[key.length]!)) {
+        return { key, price: this.table.get(key)! };
+      }
+    }
+    return null;
+  }
+
   private reindex(): void {
     this.keysByLength = [...this.table.keys()].sort((a, b) => b.length - a.length);
+    this.matches.clear();
   }
 }
 

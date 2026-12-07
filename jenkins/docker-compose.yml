@@ -1,0 +1,16 @@
+# Lokalny Jenkins do pokazu CI/CD: http://localhost:8080 (użytkownik admin).
+#   docker compose -f jenkins/docker-compose.yml up --build
+# Hasło i token npm można ustawić w pliku jenkins/.env (zob. jenkins/.env.example).
+services:
+  jenkins:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-admin}
+      NPM_TOKEN: ${NPM_TOKEN:-brak-tokenu}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+volumes:
+  jenkins_home:

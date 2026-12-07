@@ -2,7 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-07
+
+### Dodane
+- Środowisko VS Code Remote Development (`.devcontainer/`) i uruchamianie w Dockerze
+  (`Dockerfile`, `docker-compose.yml`).
+- Pipeline CI/CD dla Jenkinsa (`Jenkinsfile`) z publikacją w npm oraz lokalny Jenkins w Dockerze (`jenkins/`).
+- Pomiar pokrycia kodu (`npm run test:coverage`) z progami minimalnymi.
+- Benchmark wydajności (`npm run bench`), Product Backlog (`BACKLOG.md`), instrukcja publikacji (`PUBLIKACJA.md`).
+
+### Zmienione
+- Refaktoryzacja z AI (`REFAKTORYZACJA.md`): pamięć podręczna dopasowań cennika, szybsze filtrowanie
+  rekordów i rzadsze tworzenie folderu przy zapisie do pliku JSONL. API bez zmian.
+
+## [0.2.0] - 2026-12-07
 
 ### Dodane
 - Pokaz na zajęcia bez kluczy API: `npm run pokaz` (krok po kroku) i `npm run czat`

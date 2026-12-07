@@ -1,0 +1,21 @@
+# Uruchamianie projektu w kontenerze Docker (bez instalowania Node.js na komputerze).
+services:
+  test:
+    build: .
+    command: npm run test:coverage
+
+  pokaz:
+    build: .
+    command: node examples/pokaz.mjs
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./pokaz-wyniki:/app/pokaz-wyniki
+
+  czat:
+    build: .
+    command: node examples/czat.mjs
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./pokaz-wyniki:/app/pokaz-wyniki

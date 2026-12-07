@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+coverage
+reports
+pokaz-wyniki
+*.tgz
+llm-usage.jsonl
+.npmrc
+jenkins

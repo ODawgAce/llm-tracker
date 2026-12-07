@@ -31,14 +31,27 @@ export class MemoryStorage implements UsageStorage {
  * it on start, so the history survives restarts. The CLI reads the same format.
  */
 export class JsonlFileStorage extends MemoryStorage {
+  private dirReady = false;
+
   constructor(readonly path: string) {
     super();
     this.records = readJsonl(path);
   }
 
   override append(record: UsageRecord): void {
-    mkdirSync(dirname(this.path), { recursive: true });
-    appendFileSync(this.path, JSON.stringify(record) + '\n', 'utf8');
+    const line = JSON.stringify(record) + '\n';
+    if (!this.dirReady) {
+      mkdirSync(dirname(this.path), { recursive: true });
+      this.dirReady = true;
+    }
+    try {
+      appendFileSync(this.path, line, 'utf8');
+    } catch (error) {
+      // The folder may have been removed while the app was running: create it again once.
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      mkdirSync(dirname(this.path), { recursive: true });
+      appendFileSync(this.path, line, 'utf8');
+    }
     super.append(record);
   }
 

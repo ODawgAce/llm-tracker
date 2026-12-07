@@ -1,6 +1,6 @@
 {
   "name": "@odawgace/llm-tracker",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Automatyczne zliczanie tokenów i kosztów zapytań do API modeli językowych (OpenAI, Anthropic, Google Gemini). Automatic token and cost tracking for LLM API requests.",
   "keywords": [
     "llm",
@@ -52,8 +52,10 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p . --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "bench": "npm run build && node bench/benchmark.mjs",
+    "prepublishOnly": "npm run typecheck && npm run test:coverage && npm run build",
     "demo": "npm run build && node examples/demo.mjs",
     "demo:only": "node examples/demo.mjs",
     "prepare": "npm run build",
@@ -64,8 +66,12 @@
     "@anthropic-ai/sdk": "^1.17.0",
     "@google/genai": "^3.7.0",
     "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "openai": "^7.71.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
